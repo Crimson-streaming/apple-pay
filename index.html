@@ -1,0 +1,347 @@
+diff --git a/apple-pay-fake.html b/apple-pay-fake.html
+--- a/apple-pay-fake.html
+ b/apple-pay-fake.html
+@@ -0,0 1,343 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#000000">
+    <title>Apple Pay - Confirmation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #000;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+        }
+
+        .iphone-frame {
+            width: 100vw;
+            height: 100vh;
+            background-color: #000;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .screen {
+            width: 100%;
+            height: 100%;
+            background-color: #fff;
+            position: relative;
+            overflow: hidden;
+            max-width: 500px;
+        }
+
+        /* Mobile specific styles */
+        @media (max-width: 768px) {
+            .iphone-frame {
+                padding: 0;
+            }
+            
+            .screen {
+                border-radius: 0;
+                max-width: 100%;
+            }
+        }
+
+        /* Desktop specific styles */
+        @media (min-width: 769px) {
+            .iphone-frame {
+                padding: 20px;
+            }
+            
+            .screen {
+                border-radius: 30px;
+                box-shadow: 0 0 30px rgba(0,0,0,0.5);
+            }
+        }
+
+        /* Main Content */
+        .main-content {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Responsive content */
+        @media (max-width: 480px) {
+            .main-content {
+                padding: 10px;
+                bottom: 55px;
+            }
+        }
+
+        /* Bank Card */
+        .bank-card {
+            width: 100%;
+            max-width: 320px;
+            height: 200px;
+            position: relative;
+            margin-top: 40px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .bank-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        /* Responsive card sizing */
+        @media (max-width: 480px) {
+            .bank-card {
+                max-width: 95%;
+                height: 180px;
+                margin-top: 20px;
+            }
+        }
+
+        /* Confirmation Circle - Hidden by default */
+        .confirmation-circle {
+            width: 80px;
+            height: 80px;
+            background-color: #007AFF;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            margin-top: 40px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(0,122,255,0.3);
+        }
+
+        .checkmark {
+            width: 30px;
+            height: 30px;
+            border: 3px solid #fff;
+            border-top: none;
+            border-left: none;
+            transform: rotate(45deg);
+            margin-top: -3px;
+        }
+
+        .ok-text {
+            color: #8E8E93;
+            font-size: 16px;
+            font-weight: 500;
+            display: none;
+        }
+
+        /* Hidden confirmation elements */
+        .confirmation-message {
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .amount {
+            font-size: 36px;
+            font-weight: 700;
+            color: #000;
+            margin-bottom: 0;
+        }
+
+        /* Responsive amount text */
+        @media (max-width: 480px) {
+            .amount {
+                font-size: 32px;
+            }
+        }
+
+        /* Video container for check.webm */
+        .check-video-container {
+            display: none;
+            width: 100%;
+            max-width: 120px;
+            margin: 20px auto;
+            text-align: center;
+        }
+
+        .check-video {
+            width: 100%;
+            height: auto;
+            border-radius: 0;
+            box-shadow: none;
+            background: transparent;
+        }
+
+        /* Bottom Button */
+        .bottom-button {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            height: 60px;
+            background-color: #000;
+            border: none;
+            border-radius: 15px;
+            color: #fff;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.1s ease;
+            z-index: 100;
+            padding: 0 20px;
+        }
+
+        /* Responsive button */
+        @media (max-width: 480px) {
+            .bottom-button {
+                bottom: 15px;
+                left: 15px;
+                right: 15px;
+                height: 55px;
+                font-size: 16px;
+                padding: 0 15px;
+            }
+        }
+
+        .bottom-button:hover {
+            background-color: #333;
+        }
+
+        .bottom-button:active {
+            transform: translateY(2px);
+            background-color: #1a1a1a;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        /* Home Indicator */
+        .home-indicator {
+            position: absolute;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 134px;
+            height: 5px;
+            background-color: #000;
+            border-radius: 3px;
+        }
+
+        /* Prevent text selection and improve mobile experience */
+        * {
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            -khtml-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Safe area for devices with notch */
+        @supports (padding: max(0px)) {
+            .main-content {
+                padding-top: max(20px, env(safe-area-inset-top));
+                padding-left: max(20px, env(safe-area-inset-left));
+                padding-right: max(20px, env(safe-area-inset-right));
+            }
+            
+            .bottom-button {
+                bottom: max(20px, env(safe-area-inset-bottom));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="iphone-frame">
+        <div class="screen">
+            <!-- Main Content -->
+            <div class="main-content">
+                <!-- Bank Card -->
+                <div class="bank-card">
+                    <img src="card.png" alt="Carte bancaire" />
+                </div>
+
+                <!-- Confirmation Circle - Hidden by default -->
+                <div class="confirmation-circle" id="confirmationCircle">
+                    <div class="checkmark"></div>
+                </div>
+                <div class="ok-text" id="okText">OK</div>
+
+                <!-- Video container for check.webm -->
+                <div class="check-video-container" id="checkVideoContainer">
+                    <video class="check-video" id="checkVideo" muted>
+                        <source src="check.webm" type="video/webm">
+                        Votre navigateur ne supporte pas la vidéo.
+                    </video>
+                </div>
+
+                <!-- Hidden confirmation message -->
+                <div class="confirmation-message" id="confirmationMessage">
+                    <div class="amount">50 euro</div>
+                </div>
+            </div>
+
+            <!-- Bottom Button -->
+            <button class="bottom-button" id="preleverButton">prélever</button>
+
+            <!-- Home Indicator -->
+            <div class="home-indicator"></div>
+        </div>
+    </div>
+
+    <script>
+        // Audio element for the sound
+        const audio = new Audio('sound.mp3');
+        
+        // Button click handler
+        document.getElementById('preleverButton').addEventListener('click', function() {
+            // Play sound
+            audio.play().catch(e => console.log('Audio play failed:', e));
+            
+            // Show confirmation message immediately
+            const confirmationMessage = document.getElementById('confirmationMessage');
+            confirmationMessage.style.display = 'block';
+            confirmationMessage.style.animation = 'fadeIn 0.3s ease-in';
+            
+            // Show the check video
+            const checkVideoContainer = document.getElementById('checkVideoContainer');
+            const checkVideo = document.getElementById('checkVideo');
+            checkVideoContainer.style.display = 'block';
+            
+            // Reset video to beginning and play once
+            checkVideo.currentTime = 0;
+            checkVideo.play().catch(e => console.log('Video play failed:', e));
+        });
+
+        // Add CSS animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(10px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
