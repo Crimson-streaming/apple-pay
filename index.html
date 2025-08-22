@@ -112,12 +112,18 @@
             border-radius: 15px;
         }
 
-        /* Responsive card sizing */
+        /* Responsive card sizing - Full width on mobile */
         @media (max-width: 480px) {
             .bank-card {
-                max-width: 95%;
+                max-width: 100%;
+                width: 100%;
                 height: 180px;
                 margin-top: 20px;
+                border-radius: 0;
+            }
+            
+            .bank-card img {
+                border-radius: 0;
             }
         }
 
@@ -173,8 +179,8 @@
             }
         }
 
-        /* Video container for check.webm */
-        .check-video-container {
+        /* Check animation container - Hidden by default */
+        .check-animation-container {
             display: none;
             width: 100%;
             max-width: 120px;
@@ -182,12 +188,97 @@
             text-align: center;
         }
 
-        .check-video {
+        .check-animation {
             width: 100%;
             height: auto;
             border-radius: 0;
             box-shadow: none;
             background: transparent;
+            pointer-events: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            /* Video specific styles to prevent player controls */
+            -webkit-media-controls: none;
+            -webkit-media-controls-panel: none;
+            -webkit-media-controls-play-button: none;
+            -webkit-media-controls-start-playback-button: none;
+            /* Prevent fullscreen and other video behaviors */
+            -webkit-presentation-mode: none;
+            -webkit-full-screen: none;
+            -webkit-fullscreen: none;
+            -webkit-full-screen-api: none;
+        }
+
+        /* Additional video controls prevention for iPhone */
+        .check-animation::-webkit-media-controls {
+            display: none !important;
+        }
+        
+        .check-animation::-webkit-media-controls-panel {
+            display: none !important;
+        }
+        
+        .check-animation::-webkit-media-controls-play-button {
+            display: none !important;
+        }
+        
+        .check-animation::-webkit-media-controls-start-playback-button {
+            display: none !important;
+        }
+        
+        .check-animation::-webkit-media-controls-timeline {
+            display: none !important;
+        }
+        
+        .check-animation::-webkit-media-controls-current-time-display {
+            display: none !important;
+        }
+        
+        .check-animation::-webkit-media-controls-time-remaining-display {
+            display: none !important;
+        }
+        
+        .check-animation::-webkit-media-controls-mute-button {
+            display: none !important;
+        }
+        
+        .check-animation::-webkit-media-controls-volume-slider {
+            display: none !important;
+        }
+        
+        .check-animation::-webkit-media-controls-fullscreen-button {
+            display: none !important;
+        }
+        
+        .check-animation::-webkit-media-controls-rewind-button {
+            display: none !important;
+        }
+        
+        .check-animation::-webkit-media-controls-return-to-realtime-button {
+            display: none !important;
+        }
+        
+        .check-animation::-webkit-media-controls-seek-back-button {
+            display: none !important;
+        }
+        
+        .check-animation::-webkit-media-controls-seek-forward-button {
+            display: none !important;
+        }
+        
+        .check-animation::-webkit-media-controls-picture-in-picture-button {
+            display: none !important;
+        }
+        
+        /* Prevent any video interaction */
+        .check-animation::-webkit-media-controls-enclosure {
+            display: none !important;
+        }
+        
+        .check-animation::-webkit-media-controls-overlay-play-button {
+            display: none !important;
         }
 
         /* Bottom Button */
@@ -231,18 +322,6 @@
             box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
         }
 
-        /* Home Indicator */
-        .home-indicator {
-            position: absolute;
-            bottom: 8px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 134px;
-            height: 5px;
-            background-color: #000;
-            border-radius: 3px;
-        }
-
         /* Prevent text selection and improve mobile experience */
         * {
             -webkit-touch-callout: none;
@@ -254,7 +333,41 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        /* Safe area for devices with notch */
+        /* Prevent video fullscreen and controls on iPhone */
+        video::-webkit-media-controls {
+            display: none !important;
+        }
+        
+        video::-webkit-media-controls-panel {
+            display: none !important;
+        }
+        
+        video::-webkit-media-controls-play-button {
+            display: none !important;
+        }
+        
+        video::-webkit-media-controls-start-playback-button {
+            display: none !important;
+        }
+        
+        video::-webkit-media-controls-fullscreen-button {
+            display: none !important;
+        }
+        
+        video::-webkit-media-controls-picture-in-picture-button {
+            display: none !important;
+        }
+        
+        /* Disable video interaction completely */
+        video {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            pointer-events: none;
+        }
+
+        /* Safe area for devices with notch - Enhanced */
         @supports (padding: max(0px)) {
             .main-content {
                 padding-top: max(20px, env(safe-area-inset-top));
@@ -264,7 +377,22 @@
             
             .bottom-button {
                 bottom: max(20px, env(safe-area-inset-bottom));
+                left: max(20px, env(safe-area-inset-left));
+                right: max(20px, env(safe-area-inset-bottom));
             }
+        }
+
+        /* Additional safe area support for older devices */
+        .main-content {
+            padding-top: calc(20px + env(safe-area-inset-top));
+            padding-left: calc(20px + env(safe-area-inset-left));
+            padding-right: calc(20px + env(safe-area-inset-right));
+        }
+        
+        .bottom-button {
+            bottom: calc(20px + env(safe-area-inset-bottom));
+            left: calc(20px + env(safe-area-inset-left));
+            right: calc(20px + env(safe-area-inset-bottom));
         }
     </style>
 </head>
@@ -284,9 +412,9 @@
                 </div>
                 <div class="ok-text" id="okText">OK</div>
 
-                <!-- Video container for check.webm -->
-                <div class="check-video-container" id="checkVideoContainer">
-                    <video class="check-video" id="checkVideo" muted>
+                <!-- Check animation container - Hidden by default -->
+                <div class="check-animation-container" id="checkAnimationContainer">
+                    <video class="check-animation" id="checkAnimation" muted playsinline webkit-playsinline disablePictureInPicture disableRemotePlayback controlsList="nodownload nofullscreen noremoteplayback" preload="auto" style="pointer-events: none;">
                         <source src="check.webm" type="video/webm">
                         Votre navigateur ne supporte pas la vidéo.
                     </video>
@@ -300,9 +428,6 @@
 
             <!-- Bottom Button -->
             <button class="bottom-button" id="preleverButton">prélever</button>
-
-            <!-- Home Indicator -->
-            <div class="home-indicator"></div>
         </div>
     </div>
 
@@ -320,14 +445,20 @@
             confirmationMessage.style.display = 'block';
             confirmationMessage.style.animation = 'fadeIn 0.3s ease-in';
             
-            // Show the check video
-            const checkVideoContainer = document.getElementById('checkVideoContainer');
-            const checkVideo = document.getElementById('checkVideo');
-            checkVideoContainer.style.display = 'block';
+            // Show check animation instead of video
+            const checkAnimationContainer = document.getElementById('checkAnimationContainer');
+            const checkAnimation = document.getElementById('checkAnimation');
+            checkAnimationContainer.style.display = 'block';
             
             // Reset video to beginning and play once
-            checkVideo.currentTime = 0;
-            checkVideo.play().catch(e => console.log('Video play failed:', e));
+            checkAnimation.currentTime = 0;
+            checkAnimation.play().catch(e => console.log('Video play failed:', e));
+            
+            // Hide the confirmation circle and ok text
+            const confirmationCircle = document.getElementById('confirmationCircle');
+            const okText = document.getElementById('okText');
+            confirmationCircle.style.display = 'none';
+            okText.style.display = 'none';
         });
 
         // Add CSS animation
